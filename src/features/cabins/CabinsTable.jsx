@@ -22,9 +22,14 @@ function CabinsTable() {
         <div>discount</div>
         <div></div>
       </Table.Header>
-      {cabins?.map((cabin) => (
-        <CabinRow key={cabin.id} cabin={cabin} />
-      ))}
+      <Table.Body
+        data={cabins}
+        render={(data) => {
+          return data?.map((cabin) => (
+            <CabinRow key={cabin.id} cabin={cabin} />
+          ));
+        }}
+      ></Table.Body>
     </Table>
   );
 }

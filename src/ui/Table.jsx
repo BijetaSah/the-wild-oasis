@@ -84,8 +84,8 @@ function Row({ children }) {
   return <StyledRow columns={columns}>{children}</StyledRow>;
 }
 
-function Body({ children }) {
-  return <StyledBody>{children}</StyledBody>;
+function Body({ data, render }) {
+  return <StyledBody>{render(data)}</StyledBody>;
 }
 
 Table.Header = Header;
