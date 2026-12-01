@@ -4,12 +4,46 @@ import { getCabins } from "../../services/apiCabins";
 import Spinner from "../../ui/Spinner";
 import CabinRow from "./CabinRow";
 import Table from "../../ui/Table";
+import { useSearchParams } from "react-router-dom";
+import { filter } from "../../data/cabins/filterData";
 
 function CabinsTable() {
   const { data: cabins, isLoading } = useQuery({
     queryKey: ["cabins"],
     queryFn: getCabins,
   });
+
+  const [searchParams] = useSearchParams();
+  const currentFilter = searchParams.get("discount") || filter.at(0).value;
+
+  // let filterTableData;
+  // switch (currentFilter) {
+  //   case "all":
+  //     filterTableData = cabins;
+  //     break;
+
+  //   case "discount":
+  //     filterTableData = cabins.filter((cabin) => cabin.discount > 0);
+  //     break;
+
+  //   case "without-discount":
+  //     filterTableData = cabins.filter((cabin) => cabin.discount === 0);
+  //     break;
+  //   default:
+  //     filterTableData = cabins;
+  // }
+  // console.log(filterTableData, "filter data ");
+
+  const filterFunction = {
+    all: (cabins) => cabins,
+    "with-discount": (cabins) => cabins?.filter((cabin) => cabin.discount > 0),
+    "without-discount": (cabins) =>
+      cabins?.filter((cabin) => cabin.discount === 0),
+  };
+  const filterData = (filterFunction[currentFilter] ?? filterFunction.all)(
+    cabins,
+  );
+
   if (isLoading) return <Spinner />;
 
   return (
@@ -23,7 +57,7 @@ function CabinsTable() {
         <div></div>
       </Table.Header>
       <Table.Body
-        data={cabins}
+        data={filterData}
         render={(data) => {
           return data?.map((cabin) => (
             <CabinRow key={cabin.id} cabin={cabin} />

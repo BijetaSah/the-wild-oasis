@@ -1,14 +1,19 @@
+import { filter } from "../data/cabins/filterData";
 import AddCabins from "../features/cabins/AddCabins";
 import CabinsTable from "../features/cabins/CabinsTable";
+import Filter from "../ui/Filter";
 import Heading from "../ui/Heading";
 import Row from "../ui/Row";
+import TableOperations from "../ui/TableOperations";
 
 function Cabins() {
   return (
     <>
       <Row type={"horizontal"}>
         <Heading as={"h1"}>All Cabins</Heading>
-        {/* <p>Filter / Sort </p> */}
+        <TableOperations>
+          <Filter options={filter} />
+        </TableOperations>
       </Row>
 
       <Row type={"vertical"}>

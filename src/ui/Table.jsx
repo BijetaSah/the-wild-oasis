@@ -80,7 +80,6 @@ function Header({ children }) {
 
 function Row({ children }) {
   const { columns } = useContext(TableContext);
-  console.log(columns, "table row");
   return <StyledRow columns={columns}>{children}</StyledRow>;
 }
 
