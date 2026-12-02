@@ -15,7 +15,8 @@ function CabinsTable() {
 
   const [searchParams] = useSearchParams();
   const currentFilter = searchParams.get("discount") || filter.at(0).value;
-
+  const currentSort = searchParams.get("sortBy") || "";
+  if (isLoading) return <Spinner />;
   // let filterTableData;
   // switch (currentFilter) {
   //   case "all":
@@ -43,8 +44,14 @@ function CabinsTable() {
   const filterData = (filterFunction[currentFilter] ?? filterFunction.all)(
     cabins,
   );
-
-  if (isLoading) return <Spinner />;
+  const sortedTableData = [...filterData].sort((a, b) => {
+    const [field, direction] = currentSort.split("-");
+    const modifier = direction === "asc" ? 1 : -1;
+    if (field === "name") {
+      return a[field].localeCompare(b[field]) * modifier;
+    }
+    return (a[field] - b[field]) * modifier;
+  });
 
   return (
     <Table role="table" columns={"0.6fr 1.8fr 2.2fr 1fr 1fr 1fr"}>
@@ -57,7 +64,7 @@ function CabinsTable() {
         <div></div>
       </Table.Header>
       <Table.Body
-        data={filterData}
+        data={sortedTableData}
         render={(data) => {
           return data?.map((cabin) => (
             <CabinRow key={cabin.id} cabin={cabin} />
