@@ -49,6 +49,7 @@ function Filter({ options }) {
           key={data.value}
           onClick={() => handleClick(data.value)}
           $active={data.value === currentFilter}
+          disabled={data.value === currentFilter}
         >
           {data.label}
         </FilterButton>
