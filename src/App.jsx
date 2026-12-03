@@ -14,6 +14,7 @@ import Applayout from "./ui/Applayout";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { Toaster } from "react-hot-toast";
 import Settings from "./pages/Settings";
+import Bookings from "./pages/Bookings";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -34,8 +35,8 @@ function App() {
             <Route path="settings" element={<Settings />} />
 
             <Route path="cabins" element={<Cabins />} />
-            {/* <Route path="bookings" element={<Bookings />} />
-            <Route path="/account" element={<Account />} /> */}
+            <Route path="bookings" element={<Bookings />} />
+            {/* <Route path="/account" element={<Account />} /> */}
           </Route>
 
           {/* <Route path="/login" element={<Login />} /> */}
