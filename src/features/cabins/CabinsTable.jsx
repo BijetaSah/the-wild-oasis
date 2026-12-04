@@ -6,6 +6,7 @@ import CabinRow from "./CabinRow";
 import Table from "../../ui/Table";
 import { useSearchParams } from "react-router-dom";
 import { filter } from "../../data/cabins/filterData";
+import Empty from "../../ui/Empty";
 
 function CabinsTable() {
   const { data: cabins, isLoading } = useQuery({
@@ -16,6 +17,7 @@ function CabinsTable() {
   const [searchParams] = useSearchParams();
   const currentFilter = searchParams.get("discount") || filter.at(0).value;
   const currentSort = searchParams.get("sortBy") || "";
+  if (!cabins.length) return <Empty resourceName={"Cabins"} />;
   if (isLoading) return <Spinner />;
   // let filterTableData;
   // switch (currentFilter) {
