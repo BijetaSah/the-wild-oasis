@@ -1,12 +1,18 @@
 import { getToday } from "../utils/helper";
 import supabase from "./supabase";
 
-export async function getBookings() {
-  const { data, error } = await supabase
+export async function getBookings(filter) {
+  console.log(filter, "filter in get bookings");
+  let query = supabase
     .from("bookings")
     .select(
       "startDate,endDate,id,numNights,totalPrice,status,cabins(name),guest(fullName,email)",
     );
+  if (filter) {
+    query = query[filter.mode](filter.field, filter.filter);
+  }
+  console.log(query, "query");
+  const { data, error } = await query;
   if (error) {
     console.log(error);
     throw new Error("bookings not found");

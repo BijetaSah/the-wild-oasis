@@ -19,7 +19,9 @@ function BookingTable() {
       </Table.Header>
       <Table.Body
         data={bookingsData}
-        render={(data) => data?.map((booking) => <BookingRow data={booking} />)}
+        render={(data) =>
+          data?.map((booking) => <BookingRow data={booking} key={booking.id} />)
+        }
       ></Table.Body>
     </Table>
   );
