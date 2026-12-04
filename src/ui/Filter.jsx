@@ -34,11 +34,12 @@ const FilterButton = styled.button`
     color: var(--color-brand-50);
   }
 `;
-function Filter({ options }) {
+function Filter({ options, filterValue }) {
   const [searchParams, setSearchParams] = useSearchParams();
-  const currentFilter = searchParams.get("discount") || options.at(0).value;
+  const currentFilter = searchParams.get(filterValue) || options.at(0).value;
+
   function handleClick(value) {
-    searchParams.set("discount", value);
+    searchParams.set(filterValue, value);
     setSearchParams(searchParams);
   }
 

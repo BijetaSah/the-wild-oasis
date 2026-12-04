@@ -7,7 +7,7 @@ import { filter, sortBy } from "../../data/cabins/filterData";
 function CabinsTableOperations() {
   return (
     <TableOperations>
-      <Filter options={filter} />
+      <Filter options={filter} filterValue={"discount"} />
       <SortBy options={sortBy} />
     </TableOperations>
   );
