@@ -1,10 +1,10 @@
 import { useSearchParams } from "react-router-dom";
 import Select from "./Select";
-import { sortBy } from "../data/cabins/filterData";
 
 function SortBy({ options }) {
   const [searchParams, setSearchParams] = useSearchParams();
-  const currentSort = searchParams.get("sortBy") || sortBy.at(0).value;
+  const currentSort = searchParams.get("sortBy") || options.at(0).value;
+  console.log(currentSort, "crrentsort in sort by component ");
   function handleChange(e) {
     searchParams.set("sortBy", e.target.value);
     setSearchParams(searchParams);
