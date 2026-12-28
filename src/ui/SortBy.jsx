@@ -4,7 +4,7 @@ import Select from "./Select";
 function SortBy({ options }) {
   const [searchParams, setSearchParams] = useSearchParams();
   const currentSort = searchParams.get("sortBy") || options.at(0).value;
-  console.log(currentSort, "crrentsort in sort by component ");
+
   function handleChange(e) {
     searchParams.set("sortBy", e.target.value);
     setSearchParams(searchParams);

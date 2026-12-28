@@ -1,16 +1,24 @@
 import { getToday } from "../utils/helper";
 import supabase from "./supabase";
 
-export async function getBookings(filter) {
+export async function getBookings(filter, sortBy) {
   let query = supabase
     .from("bookings")
     .select(
       "startDate,endDate,id,numNights,totalPrice,status,cabins(name),guest(fullName,email)",
     );
+
+  // FILTER
   if (filter) {
     query = query[filter.mode](filter.field, filter.filter);
   }
 
+  // SORT
+  if (sortBy) {
+    query = query.order(sortBy.field, {
+      ascending: sortBy.direction === "asc",
+    });
+  }
   const { data, error } = await query;
   if (error) {
     console.log(error);
