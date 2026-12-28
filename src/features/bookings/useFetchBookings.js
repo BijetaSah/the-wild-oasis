@@ -10,7 +10,7 @@ export function useFetchBookings() {
     !filterValue || filterValue === "all"
       ? null
       : { field: "status", filter: filterValue, mode: "eq" };
-  console.log(filter, "filter in hook");
+
   const { data: bookingsData, isLoading } = useQuery({
     queryKey: ["bookings", filterValue],
     queryFn: () => getBookings(filter),

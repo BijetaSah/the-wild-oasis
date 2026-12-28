@@ -52,8 +52,8 @@ function BookingRow({
     <Table.Row>
       <Cabin>{name}</Cabin>
       <Stacked>
-        <span>{fullName}</span>
-        <span>{email}</span>
+        {fullName && <span>{fullName}</span>}
+        {email && <span>{email}</span>}
       </Stacked>
       <Stacked>
         <span>

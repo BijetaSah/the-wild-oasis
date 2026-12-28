@@ -7,7 +7,7 @@ import Empty from "../../ui/Empty";
 function BookingTable() {
   const { bookingsData, isLoading } = useFetchBookings();
   if (isLoading) return <Spinner />;
-  if (!bookingsData.length) return <Empty resourceName={"Bookings"} />;
+  if (!bookingsData) return <Empty resourceName={"Bookings"} />;
   return (
     <Table role="table" columns="0.6fr 2fr 2.4fr 1.4fr 1fr 3.2rem">
       <Table.Header>
