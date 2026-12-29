@@ -7,7 +7,7 @@ export function useFetchBookings() {
   const filterValue = searchParams.get("status");
 
   const sortByRaw = searchParams.get("sortBy") || " startDate-desc";
-  console.log(sortByRaw);
+
   const [sortbyValue, direction] = sortByRaw.split("-");
 
   const filter =
@@ -17,9 +17,16 @@ export function useFetchBookings() {
 
   const sortBy = { field: sortbyValue, direction };
 
-  const { data: bookingsData, isLoading } = useQuery({
-    queryKey: ["bookings", filterValue, sortBy],
-    queryFn: () => getBookings(filter, sortBy),
+  const currentPage = searchParams.get("page");
+
+  const {
+    data: { data: bookingsData, count } = {},
+    isLoading,
+    error,
+  } = useQuery({
+    queryKey: ["bookings", filterValue, sortBy, currentPage],
+    queryFn: () => getBookings(filter, sortBy, currentPage),
   });
-  return { bookingsData, isLoading };
+
+  return { bookingsData, count, isLoading, error };
 }

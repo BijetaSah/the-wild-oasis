@@ -1,11 +1,13 @@
+import { PAGE_SIZE } from "../utils/contants";
 import { getToday } from "../utils/helper";
 import supabase from "./supabase";
 
-export async function getBookings(filter, sortBy) {
+export async function getBookings(filter, sortBy, page) {
   let query = supabase
     .from("bookings")
     .select(
       "startDate,endDate,id,numNights,totalPrice,status,cabins(name),guest(fullName,email)",
+      { count: "exact" },
     );
 
   // FILTER
@@ -19,12 +21,17 @@ export async function getBookings(filter, sortBy) {
       ascending: sortBy.direction === "asc",
     });
   }
-  const { data, error } = await query;
+
+  // PAGINATION
+  const from = (page - 1) * PAGE_SIZE;
+  const to = from + PAGE_SIZE - 1;
+  query = query.range(from, to);
+
+  const { data, error, count } = await query;
   if (error) {
-    console.log(error);
-    throw new Error("bookings not found");
+    throw new Error(error.message);
   }
-  return data;
+  return { data, count };
 }
 export async function getBooking(id) {
   const { data, error } = await supabase
@@ -34,8 +41,7 @@ export async function getBooking(id) {
     .single();
 
   if (error) {
-    console.error(error);
-    throw new Error("Booking not found");
+    throw new Error(error.message);
   }
 
   return data;
@@ -51,7 +57,7 @@ export async function getBookingsAfterDate(date) {
 
   if (error) {
     console.error(error);
-    throw new Error("Bookings could not get loaded");
+    throw new Error(error.message);
   }
 
   return data;
@@ -67,8 +73,7 @@ export async function getStaysAfterDate(date) {
     .lte("startDate", getToday());
 
   if (error) {
-    console.error(error);
-    throw new Error("Bookings could not get loaded");
+    throw new Error(error.message);
   }
 
   return data;
@@ -89,8 +94,7 @@ export async function getStaysTodayActivity() {
   // (stay.status === 'checked-in' && isToday(new Date(stay.endDate)))
 
   if (error) {
-    console.error(error);
-    throw new Error("Bookings could not get loaded");
+    throw new Error(error.message);
   }
   return data;
 }
@@ -104,8 +108,7 @@ export async function updateBooking(id, obj) {
     .single();
 
   if (error) {
-    console.error(error);
-    throw new Error("Booking could not be updated");
+    throw new Error(error.message);
   }
   return data;
 }
@@ -115,8 +118,7 @@ export async function deleteBooking(id) {
   const { data, error } = await supabase.from("bookings").delete().eq("id", id);
 
   if (error) {
-    console.error(error);
-    throw new Error("Booking could not be deleted");
+    throw new Error(error.message);
   }
   return data;
 }

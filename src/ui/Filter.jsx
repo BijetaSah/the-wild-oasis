@@ -40,6 +40,7 @@ function Filter({ options, filterValue }) {
 
   function handleClick(value) {
     searchParams.set(filterValue, value);
+    searchParams.set("page", 1);
     setSearchParams(searchParams);
   }
 

@@ -3,9 +3,11 @@ import BookingRow from "./BookingRow";
 import { useFetchBookings } from "./useFetchBookings";
 import Spinner from "../../ui/Spinner";
 import Empty from "../../ui/Empty";
+import Pagination from "../../ui/Pagination";
 
 function BookingTable() {
-  const { bookingsData, isLoading } = useFetchBookings();
+  const { bookingsData, count, isLoading } = useFetchBookings();
+
   if (isLoading) return <Spinner />;
   if (!bookingsData) return <Empty resourceName={"Bookings"} />;
   return (
@@ -23,6 +25,9 @@ function BookingTable() {
           data?.map((booking) => <BookingRow data={booking} key={booking.id} />)
         }
       ></Table.Body>
+      <Table.Footer>
+        <Pagination count={count} />
+      </Table.Footer>
     </Table>
   );
 }
