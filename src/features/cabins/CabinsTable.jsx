@@ -18,7 +18,7 @@ function CabinsTable() {
   const currentFilter = searchParams.get("discount") || filter.at(0).value;
   const currentSort = searchParams.get("sortBy") || "";
   if (isLoading) return <Spinner />;
-  if (!cabins.length) return <Empty resourceName={"Cabins"} />;
+  if (!cabins) return <Empty resourceName={"Cabins"} />;
   // let filterTableData;
   // switch (currentFilter) {
   //   case "all":
